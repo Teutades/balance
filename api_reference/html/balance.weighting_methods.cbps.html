@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>balance.weighting_methods.cbps &#8212; balance  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="balance.weighting_methods.ipw" href="balance.weighting_methods.ipw.html" />
+    <link rel="prev" title="balance.weighting_methods.adjust_null" href="balance.weighting_methods.adjust_null.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="balance.weighting_methods.ipw.html" title="balance.weighting_methods.ipw"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="balance.weighting_methods.adjust_null.html" title="balance.weighting_methods.adjust_null"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">balance  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="balance.html" >balance</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="balance.weighting_methods.html" accesskey="U">balance.weighting_methods</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">balance.weighting_methods.cbps</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-balance.weighting_methods.cbps">
+<span id="balance-weighting-methods-cbps"></span><h1>balance.weighting_methods.cbps<a class="headerlink" href="#module-balance.weighting_methods.cbps" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.cbps.alpha_function">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.cbps.</span></span><span class="sig-name descname"><span class="pre">alpha_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">design_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_pop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">NDArray</span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/cbps.html#alpha_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.cbps.alpha_function" title="Link to this definition">¶</a></dt>
+<dd><p>This is a helper function for cbps.
+It computes the gmm loss of alpha*beta.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alpha</strong> (<em>np.ndarray</em>) – multiplication factor</p></li>
+<li><p><strong>beta</strong> (<em>np.ndarray</em>) – vector of coefficients</p></li>
+<li><p><strong>X</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – covariates matrix</p></li>
+<li><p><strong>design_weights</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – vector of design weights of sample and target</p></li>
+<li><p><strong>in_pop</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – indicator vector for target</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>loss (float) computed gmm loss</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Union[float, np.ndarray]</p>
+</dd>
+</dl>
+<p>Examples:
+.. code-block:: python</p>
+<blockquote>
+<div><p>import numpy as np
+from balance.weighting_methods.cbps import alpha_function
+X = np.array([[1.0], [1.0]])
+alpha = np.array([0.5])
+beta = np.array([1.0])
+design_weights = np.array([1.0, 1.0])
+in_pop = np.array([1.0, 0.0])
+float(alpha_function(alpha, beta, X, design_weights, in_pop)) &gt;= 0
+# True</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.cbps.bal_loss">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.cbps.</span></span><span class="sig-name descname"><span class="pre">bal_loss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">design_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_pop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">XtXinv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float64</span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/cbps.html#bal_loss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.cbps.bal_loss" title="Link to this definition">¶</a></dt>
+<dd><p>This is a helper function for cbps.
+It computes the balance loss.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>beta</strong> (<em>np.ndarray</em>) – vector of coefficients</p></li>
+<li><p><strong>X</strong> (<em>np.ndarray</em>) – Covariate matrix</p></li>
+<li><p><strong>design_weights</strong> (<em>np.ndarray</em>) – vector of design weights of sample and target</p></li>
+<li><p><strong>in_pop</strong> (<em>np.ndarray</em>) – indicator vector for target</p></li>
+<li><p><strong>XtXinv</strong> (<em>np.ndarray</em>) – (X.T %*% X)^(-1)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>computed balance loss</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.float64</p>
+</dd>
+</dl>
+<p>Examples:
+.. code-block:: python</p>
+<blockquote>
+<div><p>import numpy as np
+from balance.weighting_methods.cbps import bal_loss
+X = np.array([[1.0], [1.0]])
+beta = np.array([0.0])
+design_weights = np.array([1.0, 1.0])
+in_pop = np.array([1.0, 0.0])
+XtXinv = np.linalg.pinv(X.T &#64; X)
+float(bal_loss(beta, X, design_weights, in_pop, XtXinv)) &gt;= 0
+# True</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.cbps.cbps">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.cbps.</span></span><span class="sig-name descname"><span class="pre">cbps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transformations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">na_action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'add_indicator'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formula</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balance_classes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cbps_method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'over'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_de</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opt_method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'COBYLA'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opt_opts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_trimming_mean_ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_trimming_percentile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2020</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store_fit_metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/cbps.html#cbps"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.cbps.cbps" title="Link to this definition">¶</a></dt>
+<dd><p>Fit cbps (covariate balancing propensity score model) for the sample using the target.
+Final weights are normalized to target size.
+We use a two-step GMM estimator (as in the default R package), unlike the suggeted continuous-updating
+estimator in the paper. The reason is that it runs much faster than the continuous one.</p>
+<p>Paper: Imai, K., &amp; Ratkovic, M. (2014). Covariate balancing propensity score.
+Journal of the Royal Statistical Society: Series B: Statistical Methodology, 243-263.
+<a class="reference external" href="https://rss.onlinelibrary.wiley.com/doi/abs/10.1111/rssb.12027">https://rss.onlinelibrary.wiley.com/doi/abs/10.1111/rssb.12027</a>
+R code source: <a class="reference external" href="https://github.com/kosukeimai/CBPS">https://github.com/kosukeimai/CBPS</a>
+two-step GMM: <a class="reference external" href="https://en.wikipedia.org/wiki/Generalized_method_of_moments">https://en.wikipedia.org/wiki/Generalized_method_of_moments</a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_df</strong> (<em>pd.DataFrame</em>) – a dataframe representing the sample</p></li>
+<li><p><strong>sample_weights</strong> (<em>pd.Series</em>) – design weights for sample</p></li>
+<li><p><strong>target_df</strong> (<em>pd.DataFrame</em>) – a dataframe representing the target</p></li>
+<li><p><strong>target_weights</strong> (<em>pd.Series</em>) – design weights for target</p></li>
+<li><p><strong>variables</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>str</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – list of variables to include in the model.
+If None all joint variables of sample_df and target_df are used. Defaults to None.</p></li>
+<li><p><strong>transformations</strong> (<em>str</em><em>, </em><em>optional</em>) – what transformations to apply to data before fitting the model.
+Default is “default” (see apply_transformations function). Defaults to “default”.</p></li>
+<li><p><strong>na_action</strong> (<em>str</em><em>, </em><em>optional</em>) – what to do with NAs. (see add_na_indicator function).
+Defaults to “add_indicator”.</p></li>
+<li><p><strong>formula</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>str</em><em>, </em><em>List</em><em>[</em><em>str</em><em>]</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – The formula according to which build the model.
+In case of list of formula, the model matrix will be built in steps and
+concatenated together.. Defaults to None.</p></li>
+<li><p><strong>balance_classes</strong> (<em>bool</em><em>, </em><em>optional</em>) – whether to balance the sample and target size for running the model.
+True is preferable for imbalanced cases. Defaults to True.</p></li>
+<li><p><strong>cbps_method</strong> (<em>str</em><em>, </em><em>optional</em>) – method used for cbps. “over” fits an over-identified model that combines
+the propensity score and covariate balancing conditions. “exact” fits a model using only
+the covariate balancing conditions. Defaults to “over”.</p></li>
+<li><p><strong>max_de</strong> (<em>Optional</em><em>[</em><em>float</em><em>]</em><em>, </em><em>optional</em>) – upper bound for the design effect of the computed weights.
+Must be finite and at least 1 when specified. Default is None.</p></li>
+<li><p><strong>opt_method</strong> (<em>str</em><em>, </em><em>optional</em>) – type of optimization solver. See <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.minimize()</span></code>
+for other options. Defaults to “COBYLA”.</p></li>
+<li><p><strong>opt_opts</strong> (<em>Optional</em><em>[</em><em>Dict</em><em>]</em><em>, </em><em>optional</em>) – A dictionary of solver options. Default is None. See <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.minimize()</span></code>
+for other options. Defaults to None.</p></li>
+<li><p><strong>weight_trimming_mean_ratio</strong> (<em>Union</em><em>[</em><em>None</em><em>, </em><em>float</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) – indicating the ratio from above according to which
+the weights are trimmed by mean(weights) * ratio. Defaults to 20.
+Set to None to use weight_trimming_percentile instead.</p></li>
+<li><p><strong>weight_trimming_percentile</strong> (<em>float</em><em> or </em><em>(</em><em>lower</em><em>, </em><em>upper</em><em>) </em><em>tuple</em><em>, </em><em>optional</em>) – percentile limit(s) for winsorization
+(see <a class="reference internal" href="balance.adjustment.html#balance.adjustment.trim_weights" title="balance.adjustment.trim_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">balance.adjustment.trim_weights()</span></code></a>). Only one trimming option can be used,
+so passing it requires <code class="docutils literal notranslate"><span class="pre">weight_trimming_mean_ratio=None</span></code>; otherwise a ValueError
+is raised. Defaults to None.</p></li>
+<li><p><strong>random_seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Retained for compatibility. The solver is deterministic.</p></li>
+<li><p><strong>store_fit_metadata</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to persist fit-time
+metadata required for downstream <code class="docutils literal notranslate"><span class="pre">BalanceFrame.predict_weights()</span></code>
+reconstruction (for CBPS models), including the model-matrix
+builder’s <code class="docutils literal notranslate"><span class="pre">preprocessing_state</span></code> result (<code class="docutils literal notranslate"><span class="pre">None</span></code> when it does
+not provide one). Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If constraints cannot be satisfied, trimming options conflict,
+    or row filtering leaves insufficient sample or target weight.</p></li>
+<li><p><strong>Exception</strong> – If the sample or target is empty, or the CBPS method is invalid.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><dl>
+<dt>The <code class="docutils literal notranslate"><span class="pre">weight</span></code> entry contains the sample weights. Formula-omitted rows receive</dt><dd><p>NaN weights at their original caller positions; raw-only
+<code class="docutils literal notranslate"><span class="pre">na_action=&quot;drop&quot;</span></code> retains its historical compact return.
+The <code class="docutils literal notranslate"><span class="pre">model</span></code> entry contains the model matrix columns, deviance,
+fitted coefficients, original weight total for propensity
+reconstruction, initial estimators, and optimization results.
+The two GMM optimization results are <code class="docutils literal notranslate"><span class="pre">None</span></code> for the exact method.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"cbps"</span><span class="p">,</span>
+    <span class="s2">"X_matrix_columns"</span><span class="p">:</span> <span class="n">X_matrix_columns_names</span><span class="p">,</span>
+    <span class="s2">"deviance"</span><span class="p">:</span> <span class="n">deviance</span><span class="p">,</span>
+    <span class="s2">"original_sum_weights"</span><span class="p">:</span> <span class="n">original_sum_weights</span><span class="p">,</span>
+    <span class="s2">"beta_optimal"</span><span class="p">:</span> <span class="n">beta_opt</span><span class="p">,</span>
+    <span class="s2">"beta_init_glm"</span><span class="p">:</span> <span class="n">beta_0</span><span class="p">,</span>
+    <span class="s2">"gmm_init"</span><span class="p">:</span> <span class="n">gmm_init</span><span class="p">,</span>
+    <span class="s2">"rescale_initial_result"</span><span class="p">:</span> <span class="n">rescale_initial_result</span><span class="p">,</span>
+    <span class="s2">"balance_optimize_result"</span><span class="p">:</span> <span class="n">balance_optimize_result</span><span class="p">,</span>
+    <span class="s2">"gmm_optimize_result_glm_init"</span><span class="p">:</span> <span class="n">gmm_optimize_result_glm_init</span><span class="p">,</span>
+    <span class="s2">"gmm_optimize_result_bal_init"</span><span class="p">:</span> <span class="n">gmm_optimize_result_bal_init</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">balance.weighting_methods.cbps</span><span class="w"> </span><span class="kn">import</span> <span class="n">cbps</span>
+<span class="n">sample_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]})</span>
+<span class="n">target_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]})</span>
+<span class="n">sample_weights</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="n">target_weights</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">cbps</span><span class="p">(</span>
+    <span class="n">sample_df</span><span class="p">,</span>
+    <span class="n">sample_weights</span><span class="p">,</span>
+    <span class="n">target_df</span><span class="p">,</span>
+    <span class="n">target_weights</span><span class="p">,</span>
+    <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"x"</span><span class="p">],</span>
+    <span class="n">transformations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">balance_classes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">])</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample_df</span><span class="p">)</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.cbps.compute_deff_from_beta">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.cbps.</span></span><span class="sig-name descname"><span class="pre">compute_deff_from_beta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">design_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_pop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float64</span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/cbps.html#compute_deff_from_beta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.cbps.compute_deff_from_beta" title="Link to this definition">¶</a></dt>
+<dd><p>This is a helper function for cbps. It computes the design effect of
+the estimated weights on the sample given a value of beta.
+It is used for setting a constraints on max_de.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>np.ndarray</em>) – covariates matrix</p></li>
+<li><p><strong>beta</strong> (<em>np.ndarray</em>) – vector of coefficients</p></li>
+<li><p><strong>design_weights</strong> (<em>np.ndarray</em>) – vector of design weights of sample and target</p></li>
+<li><p><strong>in_pop</strong> (<em>np.ndarray</em>) – indicator vector for target</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>design effect</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.float64</p>
+</dd>
+</dl>
+<p>Examples:
+.. code-block:: python</p>
+<blockquote>
+<div><p>import numpy as np
+from balance.weighting_methods.cbps import compute_deff_from_beta
+X = np.array([[1.0], [1.0]])
+beta = np.array([0.0])
+design_weights = np.array([1.0, 1.0])
+in_pop = np.array([1.0, 0.0])
+float(compute_deff_from_beta(X, beta, design_weights, in_pop)) &gt;= 0
+# True</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.cbps.compute_pseudo_weights_from_logit_probs">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.cbps.</span></span><span class="sig-name descname"><span class="pre">compute_pseudo_weights_from_logit_probs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">design_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_pop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NDArray</span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/cbps.html#compute_pseudo_weights_from_logit_probs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.cbps.compute_pseudo_weights_from_logit_probs" title="Link to this definition">¶</a></dt>
+<dd><p>This is a helper function for cbps.
+Given computed probs, it computes the weights: N/N_t * (in_pop - p_i)/(1 - p_i).
+(Note that these weights on sample are negative for convenience of notations)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>probs</strong> (<em>np.ndarray</em>) – vector of probabilities</p></li>
+<li><p><strong>design_weights</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – vector of design weights of sample and target</p></li>
+<li><p><strong>in_pop</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – indicator vector for target</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>np.ndarray of computed weights</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+<p>Examples:
+.. code-block:: python</p>
+<blockquote>
+<div><p>import numpy as np
+from balance.weighting_methods.cbps import compute_pseudo_weights_from_logit_probs
+probs = np.array([0.5, 0.5])
+design_weights = np.array([1.0, 1.0])
+in_pop = np.array([1.0, 0.0])
+compute_pseudo_weights_from_logit_probs(probs, design_weights, in_pop).tolist()
+# [2.0, -2.0]</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.cbps.gmm_function">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.cbps.</span></span><span class="sig-name descname"><span class="pre">gmm_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">design_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_pop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">invV</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/cbps.html#gmm_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.cbps.gmm_function" title="Link to this definition">¶</a></dt>
+<dd><p>This is a helper function for cbps.
+It computes the gmm loss.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>beta</strong> (<em>np.ndarray</em>) – vector of coefficients</p></li>
+<li><p><strong>X</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – covariates matrix</p></li>
+<li><p><strong>design_weights</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – vector of design weights of sample and target</p></li>
+<li><p><strong>in_pop</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – indicator vector for target</p></li>
+<li><p><strong>invV</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>None</em><em>]</em><em>, </em><em>optional</em>) – the inverse weighting matrix for GMM. Default is None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>Dict with two items for loss and invV:</dt><dd><p>loss (float) computed gmm loss
+invV (np.ndarray) the weighting matrix for GMM</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict[str, Union[float, np.ndarray]]</p>
+</dd>
+</dl>
+<p>Examples:
+.. code-block:: python</p>
+<blockquote>
+<div><p>import numpy as np
+from balance.weighting_methods.cbps import gmm_function
+X = np.array([[1.0], [1.0]])
+beta = np.array([0.0])
+design_weights = np.array([1.0, 1.0])
+in_pop = np.array([1.0, 0.0])
+result = gmm_function(beta, X, design_weights, in_pop)
+sorted(result.keys())
+# [‘invV’, ‘loss’]</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.cbps.gmm_loss">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.cbps.</span></span><span class="sig-name descname"><span class="pre">gmm_loss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">design_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_pop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">invV</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">NDArray</span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/cbps.html#gmm_loss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.cbps.gmm_loss" title="Link to this definition">¶</a></dt>
+<dd><p>This is a helper function for cbps.
+It computes the gmm loss.
+See gmm_function for detials.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>beta</strong> (<em>np.ndarray</em>) – vector of coefficients</p></li>
+<li><p><strong>X</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – covariates matrix</p></li>
+<li><p><strong>design_weights</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – vector of design weights of sample and target</p></li>
+<li><p><strong>in_pop</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – indicator vector for target</p></li>
+<li><p><strong>invV</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>None</em><em>]</em><em>, </em><em>optional</em>) – the inverse weighting matrix for GMM. Default is None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>loss (float) computed gmm loss</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Union[float, np.ndarray]</p>
+</dd>
+</dl>
+<p>Examples:
+.. code-block:: python</p>
+<blockquote>
+<div><p>import numpy as np
+from balance.weighting_methods.cbps import gmm_loss
+X = np.array([[1.0], [1.0]])
+beta = np.array([0.0])
+design_weights = np.array([1.0, 1.0])
+in_pop = np.array([1.0, 0.0])
+float(gmm_loss(beta, X, design_weights, in_pop)) &gt;= 0
+# True</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.cbps.logit_truncated">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.cbps.</span></span><span class="sig-name descname"><span class="pre">logit_truncated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">truncation_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NDArray</span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/cbps.html#logit_truncated"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.cbps.logit_truncated" title="Link to this definition">¶</a></dt>
+<dd><p>This is a helper function for cbps.
+Given an X matrx and avector of coeeficients beta, it computes the truncated
+version of the logit function.</p>
+<p>Truncation prevents numerical instabilities by bounding probabilities away from 0 and 1,
+which is essential for stable weight computation in propensity score methods.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>Union</em><em>[</em><em>np.ndarray</em><em>, </em><em>pd.DataFrame</em><em>]</em>) – Covariate matrix</p></li>
+<li><p><strong>beta</strong> (<em>np.ndarray</em>) – vector of coefficients</p></li>
+<li><p><strong>truncation_value</strong> (<em>float</em><em>, </em><em>optional</em>) – upper and lower bound for the computed probabilities. Defaults to 1e-5.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy array of computed probablities</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+<p>Examples:
+.. code-block:: python</p>
+<blockquote>
+<div><p>import numpy as np
+from balance.weighting_methods.cbps import logit_truncated
+logit_truncated(np.array([[0.0]]), np.array([0.0])).tolist()
+# [[0.5]]</p>
+</div></blockquote>
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">balance.weighting_methods.cbps</a><ul>
+<li><a class="reference internal" href="#balance.weighting_methods.cbps.alpha_function"><code class="docutils literal notranslate"><span class="pre">alpha_function()</span></code></a></li>
+<li><a class="reference internal" href="#balance.weighting_methods.cbps.bal_loss"><code class="docutils literal notranslate"><span class="pre">bal_loss()</span></code></a></li>
+<li><a class="reference internal" href="#balance.weighting_methods.cbps.cbps"><code class="docutils literal notranslate"><span class="pre">cbps()</span></code></a></li>
+<li><a class="reference internal" href="#balance.weighting_methods.cbps.compute_deff_from_beta"><code class="docutils literal notranslate"><span class="pre">compute_deff_from_beta()</span></code></a></li>
+<li><a class="reference internal" href="#balance.weighting_methods.cbps.compute_pseudo_weights_from_logit_probs"><code class="docutils literal notranslate"><span class="pre">compute_pseudo_weights_from_logit_probs()</span></code></a></li>
+<li><a class="reference internal" href="#balance.weighting_methods.cbps.gmm_function"><code class="docutils literal notranslate"><span class="pre">gmm_function()</span></code></a></li>
+<li><a class="reference internal" href="#balance.weighting_methods.cbps.gmm_loss"><code class="docutils literal notranslate"><span class="pre">gmm_loss()</span></code></a></li>
+<li><a class="reference internal" href="#balance.weighting_methods.cbps.logit_truncated"><code class="docutils literal notranslate"><span class="pre">logit_truncated()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="balance.weighting_methods.adjust_null.html"
+                          title="previous chapter">balance.weighting_methods.adjust_null</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="balance.weighting_methods.ipw.html"
+                          title="next chapter">balance.weighting_methods.ipw</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/balance.weighting_methods.cbps.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="balance.weighting_methods.ipw.html" title="balance.weighting_methods.ipw"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="balance.weighting_methods.adjust_null.html" title="balance.weighting_methods.adjust_null"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">balance  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="balance.html" >balance</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="balance.weighting_methods.html" >balance.weighting_methods</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">balance.weighting_methods.cbps</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    </div>
+  </body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>balance.weighting_methods.rake &#8212; balance  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="balance.weighting_methods.poststratify" href="balance.weighting_methods.poststratify.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="balance.weighting_methods.poststratify.html" title="balance.weighting_methods.poststratify"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">balance  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="balance.html" >balance</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="balance.weighting_methods.html" accesskey="U">balance.weighting_methods</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">balance.weighting_methods.rake</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-balance.weighting_methods.rake">
+<span id="balance-weighting-methods-rake"></span><h1>balance.weighting_methods.rake<a class="headerlink" href="#module-balance.weighting_methods.rake" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.rake.prepare_marginal_dist_for_raking">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.rake.</span></span><span class="sig-name descname"><span class="pre">prepare_marginal_dist_for_raking</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dict_of_dicts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/rake.html#prepare_marginal_dist_for_raking"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.rake.prepare_marginal_dist_for_raking" title="Link to this definition">¶</a></dt>
+<dd><p>Realizes a nested dictionary of proportions into a DataFrame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dict_of_dicts</strong> – A nested dictionary where the outer keys are column names
+and the inner dictionaries have keys as category labels
+and values as their proportions (real numbers).</p></li>
+<li><p><strong>max_length</strong> – Maximum number of rows in the resulting DataFrame. Must be
+an integer. When the natural least common multiple (LCM) based
+row count would exceed
+this value the output is capped using Hare-Niemeyer (largest
+remainder) allocation. Default is 10000.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A DataFrame with columns specified by the outer keys of the input dictionary
+and rows containing the category labels according to their proportions.
+An additional “id” column is added with integer values as row identifiers.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">balance.weighting_methods.rake</span><span class="w"> </span><span class="kn">import</span> <span class="n">prepare_marginal_dist_for_raking</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">prepare_marginal_dist_for_raking</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"A"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">},</span> <span class="s2">"B"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">}}</span>
+<span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="c1"># ['A', 'B', 'id']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.weighting_methods.rake.rake">
+<span class="sig-prename descclassname"><span class="pre">balance.weighting_methods.rake.</span></span><span class="sig-name descname"><span class="pre">rake</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transformations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">na_action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'add_indicator'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iteration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convergence_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0005</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_trimming_mean_ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_trimming_percentile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_sum_of_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store_fit_metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_margins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_margins_max_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/balance/weighting_methods/rake.html#rake"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.weighting_methods.rake.rake" title="Link to this definition">¶</a></dt>
+<dd><p>Perform raking (using the iterative proportional fitting algorithm).
+See: <a class="reference external" href="https://en.wikipedia.org/wiki/Iterative_proportional_fitting">https://en.wikipedia.org/wiki/Iterative_proportional_fitting</a></p>
+<p>Returns weights normalised to sum of target weights</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_df</strong> (<em>pd.DataFrame</em>) – DataFrame representing the sample.</p></li>
+<li><p><strong>sample_weights</strong> (<em>pd.Series</em>) – Design weights for the sample.</p></li>
+<li><p><strong>target_df</strong> (<em>pd.DataFrame</em><em> or </em><em>None</em>) – DataFrame representing the target.
+Required with <code class="docutils literal notranslate"><span class="pre">target_weights</span></code> unless <code class="docutils literal notranslate"><span class="pre">target_margins</span></code> is provided.</p></li>
+<li><p><strong>target_weights</strong> (<em>pd.Series</em><em> or </em><em>None</em>) – Design weights for the target.
+Required with <code class="docutils literal notranslate"><span class="pre">target_df</span></code> unless <code class="docutils literal notranslate"><span class="pre">target_margins</span></code> is provided.</p></li>
+<li><p><strong>target_margins</strong> (<em>mapping</em><em>, </em><em>optional</em>) – Known target marginal totals by variable
+and category. Each inner mapping assigns non-negative weights to
+categories, and each variable must sum to the same positive total.
+Pass <code class="docutils literal notranslate"><span class="pre">target_df=None</span></code> and <code class="docutils literal notranslate"><span class="pre">target_weights=None</span></code> to realize these
+margins into a synthetic target frame. Keyword-only.</p></li>
+<li><p><strong>target_margins_max_length</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum number of synthetic
+target rows, including zero-weight rows for explicit zero-total
+categories. Keyword-only.</p></li>
+<li><p><strong>variables</strong> (<em>list</em><em> of </em><em>str</em><em> or </em><em>None</em>) – Model variables. The default uses all
+variables common to the sample and target.</p></li>
+<li><p><strong>transformations</strong> (<em>dict</em><em>, </em><em>str</em><em>, or </em><em>None</em>) – Transformations applied before
+fitting. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>. See
+<a class="reference internal" href="balance.adjustment.html#balance.adjustment.apply_transformations" title="balance.adjustment.apply_transformations"><code class="xref py py-func docutils literal notranslate"><span class="pre">balance.adjustment.apply_transformations()</span></code></a>.</p></li>
+<li><p><strong>na_action</strong> (<em>str</em>) – Missing-value handling after transformation.
+The default <code class="docutils literal notranslate"><span class="pre">&quot;add_indicator&quot;</span></code> groups missing values using the
+<code class="docutils literal notranslate"><span class="pre">&quot;__NaN__&quot;</span></code> label. Use <code class="docutils literal notranslate"><span class="pre">&quot;drop&quot;</span></code> to omit rows with any missing
+weighting variable from the sample and target.</p></li>
+<li><p><strong>max_iteration</strong> (<em>int</em>) – Maximum number of iterative proportional fitting steps.</p></li>
+<li><p><strong>convergence_rate</strong> (<em>float</em>) – Maximum proportional marginal deviation
+that qualifies as convergence.</p></li>
+<li><p><strong>rate_tolerance</strong> (<em>float</em>) – Stop when the change in convergence rate falls
+within this tolerance. If the final rate exceeds
+<code class="docutils literal notranslate"><span class="pre">convergence_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">converged</span></code> is 0 and a warning is logged.</p></li>
+<li><p><strong>weight_trimming_mean_ratio</strong> (<em>float</em><em> or </em><em>int</em><em>, </em><em>optional</em>) – Upper bound as a
+multiple of the mean weight. See <a class="reference internal" href="balance.adjustment.html#balance.adjustment.trim_weights" title="balance.adjustment.trim_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">balance.adjustment.trim_weights()</span></code></a>.</p></li>
+<li><p><strong>weight_trimming_percentile</strong> (<em>float</em><em> or </em><em>tuple</em><em>, </em><em>optional</em>) – Percentile
+limits for winsorization. See <a class="reference internal" href="balance.adjustment.html#balance.adjustment.trim_weights" title="balance.adjustment.trim_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">balance.adjustment.trim_weights()</span></code></a>.</p></li>
+<li><p><strong>keep_sum_of_weights</strong> (<em>bool</em><em>, </em><em>optional</em>) – Preserve total weight during
+trimming before rescaling to the target total. Defaults to True.</p></li>
+<li><p><strong>store_fit_metadata</strong> (<em>bool</em><em>, </em><em>optional</em>) – Persist fit-time artifacts for
+<a class="reference internal" href="balance.balance_frame.html#balance.balance_frame.BalanceFrame.predict_weights" title="balance.balance_frame.BalanceFrame.predict_weights"><code class="xref py py-meth docutils literal notranslate"><span class="pre">balance.balance_frame.BalanceFrame.predict_weights()</span></code></a>.
+Keyword-only. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>The <code class="docutils literal notranslate"><span class="pre">weight</span></code> entry contains the sample weights. The <code class="docutils literal notranslate"><span class="pre">model</span></code></dt><dd><p>entry contains an <code class="docutils literal notranslate"><span class="pre">iterations</span></code> DataFrame with iteration numbers
+and convergence rates, plus a <code class="docutils literal notranslate"><span class="pre">converged</span></code> flag of 0 for failure
+or 1 for success. With <code class="docutils literal notranslate"><span class="pre">store_fit_metadata=True</span></code>, <code class="docutils literal notranslate"><span class="pre">model</span></code> also
+contains the artifacts needed to reconstruct the weights.</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>When exactly one adjustment variable is selected (either explicitly via
+<code class="docutils literal notranslate"><span class="pre">variables=[...]</span></code> or implicitly because only one common variable exists),
+this function delegates to <a class="reference internal" href="balance.weighting_methods.poststratify.html#balance.weighting_methods.poststratify.poststratify" title="balance.weighting_methods.poststratify.poststratify"><code class="xref py py-func docutils literal notranslate"><span class="pre">balance.weighting_methods.poststratify.poststratify()</span></code></a>.
+In that fallback path, the returned model metadata records
+<code class="docutils literal notranslate"><span class="pre">method='poststratify'</span></code> and the returned weight series is renamed to
+<code class="docutils literal notranslate"><span class="pre">rake_weight</span></code> for API consistency. Because
+<code class="docutils literal notranslate"><span class="pre">BalanceFrame.predict_weights(data=...)</span></code> dispatches by
+<code class="docutils literal notranslate"><span class="pre">model['method']</span></code>, delegated fits follow poststratify’s transfer-scoring
+capabilities/limitations rather than rake’s.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BalanceFrame.predict_weights()</span></code> for rake reuses the fitted cell-ratio
+surface from this function (effectively <code class="docutils literal notranslate"><span class="pre">m_fit</span> <span class="pre">/</span> <span class="pre">m_sample</span></code> per joint
+cell) and applies it to design weights in the scoring sample. This is
+exact in-place replay (same sample rows as fit), but for <code class="docutils literal notranslate"><span class="pre">data=...</span></code> it is
+a transfer operation whose validity depends on the new sample having a
+similar joint distribution over rake variables as the training sample.
+If the joint distribution diverges, transferred rake weights can fail to
+recover target marginals even though the same fitted model artifacts are
+used. In that case, re-fit rake on the new sample against the same target.
+For this reason, balance emits an unconditional warning on transferred
+scoring (<code class="docutils literal notranslate"><span class="pre">predict_weights(data=...)</span></code>) when the fit is otherwise
+replayable, and raises for known unreplayable cases — currently
+<code class="docutils literal notranslate"><span class="pre">transformations='default'</span></code> and explicit dicts containing the known
+data-dependent helpers (<code class="docutils literal notranslate"><span class="pre">quantize</span></code>, <code class="docutils literal notranslate"><span class="pre">fct_lump</span></code>).</p>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">balance.weighting_methods.rake</span><span class="w"> </span><span class="kn">import</span> <span class="n">rake</span>
+<span class="n">sample_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]})</span>
+<span class="n">target_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]})</span>
+<span class="n">sample_weights</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="n">target_weights</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">rake</span><span class="p">(</span><span class="n">sample_df</span><span class="p">,</span> <span class="n">sample_weights</span><span class="p">,</span> <span class="n">target_df</span><span class="p">,</span> <span class="n">target_weights</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span>
+<span class="n">result</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="c1"># [1.0, 1.0]</span>
+
+<span class="c1"># The same API can fit from known marginal target totals without a</span>
+<span class="c1"># row-level target frame. All variables in target_margins must sum to</span>
+<span class="c1"># the same total target weight.</span>
+<span class="n">sample_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"gender"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Female"</span><span class="p">,</span> <span class="s2">"Male"</span><span class="p">,</span> <span class="s2">"Male"</span><span class="p">,</span> <span class="s2">"Female"</span><span class="p">],</span>
+        <span class="s2">"age_group"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"18-24"</span><span class="p">,</span> <span class="s2">"18-24"</span><span class="p">,</span> <span class="s2">"25-34"</span><span class="p">,</span> <span class="s2">"45+"</span><span class="p">],</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">sample_weights</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">rake</span><span class="p">(</span>
+    <span class="n">sample_df</span><span class="p">,</span>
+    <span class="n">sample_weights</span><span class="p">,</span>
+    <span class="n">target_df</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">target_weights</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">target_margins</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"gender"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"Female"</span><span class="p">:</span> <span class="mf">60.0</span><span class="p">,</span> <span class="s2">"Male"</span><span class="p">:</span> <span class="mf">40.0</span><span class="p">},</span>
+        <span class="s2">"age_group"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"18-24"</span><span class="p">:</span> <span class="mf">50.0</span><span class="p">,</span> <span class="s2">"25-34"</span><span class="p">:</span> <span class="mf">25.0</span><span class="p">,</span> <span class="s2">"45+"</span><span class="p">:</span> <span class="mf">25.0</span><span class="p">},</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+<span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="mi">6</span><span class="p">)</span>
+<span class="c1"># 100.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">balance.weighting_methods.rake</a><ul>
+<li><a class="reference internal" href="#balance.weighting_methods.rake.prepare_marginal_dist_for_raking"><code class="docutils literal notranslate"><span class="pre">prepare_marginal_dist_for_raking()</span></code></a></li>
+<li><a class="reference internal" href="#balance.weighting_methods.rake.rake"><code class="docutils literal notranslate"><span class="pre">rake()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="balance.weighting_methods.poststratify.html"
+                          title="previous chapter">balance.weighting_methods.poststratify</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/balance.weighting_methods.rake.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="balance.weighting_methods.poststratify.html" title="balance.weighting_methods.poststratify"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">balance  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="balance.html" >balance</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="balance.weighting_methods.html" >balance.weighting_methods</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">balance.weighting_methods.rake</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    </div>
+  </body>
+</html>

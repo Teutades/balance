@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>balance.cli &#8212; balance  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="balance.sample_class" href="balance.sample_class.html" />
+    <link rel="prev" title="balance.balancedf_class" href="balance.balancedf_class.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="balance.sample_class.html" title="balance.sample_class"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="balance.balancedf_class.html" title="balance.balancedf_class"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">balance  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="balance.html" accesskey="U">balance</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">balance.cli</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-balance.cli">
+<span id="balance-cli"></span><h1>balance.cli<a class="headerlink" href="#module-balance.cli" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">balance.cli.</span></span><span class="sig-name descname"><span class="pre">BalanceCLI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Namespace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI" title="Link to this definition">¶</a></dt>
+<dd><p>Helper class that encapsulates CLI argument handling and execution.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"ipw"</span><span class="p">))</span>
+<span class="n">cli</span><span class="o">.</span><span class="n">method</span><span class="p">()</span>
+<span class="c1"># 'ipw'</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt>Tutorial:</dt><dd><p><a class="reference external" href="https://import-balance.org/docs/tutorials/balance_cli_tutorial/">https://import-balance.org/docs/tutorials/balance_cli_tutorial/</a></p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.adapt_output">
+<span class="sig-name descname"><span class="pre">adapt_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.adapt_output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.adapt_output" title="Link to this definition">¶</a></dt>
+<dd><p>Filter raw output dataframe to user’s requested rows/columns.</p>
+<ul class="simple">
+<li><p>First we filter to the rows we are supposed to keep.</p></li>
+<li><p>Next we select the columns that need to be returned.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>output_df</strong> – DataFrame produced by the adjustment step.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Filtered DataFrame containing requested rows and columns.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span>
+        <span class="n">keep_row_column</span><span class="o">=</span><span class="s2">"keep"</span><span class="p">,</span>
+        <span class="n">keep_columns</span><span class="o">=</span><span class="s2">"id,weight"</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="s2">"keep"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]}</span>
+<span class="p">)</span>
+<span class="n">cli</span><span class="o">.</span><span class="n">adapt_output</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="n">orient</span><span class="o">=</span><span class="s2">"list"</span><span class="p">)</span>
+<span class="c1"># {'id': [1], 'weight': [1.0]}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.batch_columns">
+<span class="sig-name descname"><span class="pre">batch_columns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.batch_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.batch_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Return the list of batch column names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Batch column names parsed from the CLI argument.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">batch_columns</span><span class="o">=</span><span class="s2">"region,team"</span><span class="p">))</span><span class="o">.</span><span class="n">batch_columns</span><span class="p">()</span>
+<span class="c1"># ['region', 'team']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.check_input_columns">
+<span class="sig-name descname"><span class="pre">check_input_columns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Index</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.check_input_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.check_input_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Validate the input frame includes required columns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>columns</strong> – Available column names in the input data.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span>
+        <span class="n">sample_column</span><span class="o">=</span><span class="s2">"is_respondent"</span><span class="p">,</span>
+        <span class="n">id_column</span><span class="o">=</span><span class="s2">"id"</span><span class="p">,</span>
+        <span class="n">weight_column</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span>
+        <span class="n">covariate_columns</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span>
+        <span class="n">batch_columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">keep_columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">keep_row_column</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">outcome_columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="n">cli</span><span class="o">.</span><span class="n">check_input_columns</span><span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">([</span><span class="s2">"is_respondent"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">,</span> <span class="s2">"weight"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">])</span>
+<span class="p">)</span>
+<span class="c1"># None</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.covariate_columns">
+<span class="sig-name descname"><span class="pre">covariate_columns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.covariate_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.covariate_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Return the list of covariate column names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Covariate column names parsed from the CLI argument.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">covariate_columns</span><span class="o">=</span><span class="s2">"x,y"</span><span class="p">))</span><span class="o">.</span><span class="n">covariate_columns</span><span class="p">()</span>
+<span class="c1"># ['x', 'y']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.covariate_columns_for_diagnostics">
+<span class="sig-name descname"><span class="pre">covariate_columns_for_diagnostics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.covariate_columns_for_diagnostics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.covariate_columns_for_diagnostics" title="Link to this definition">¶</a></dt>
+<dd><p>Return covariate columns used for diagnostics reporting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of columns to keep in diagnostics or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span><span class="n">covariate_columns_for_diagnostics</span><span class="o">=</span><span class="s2">"x,y"</span><span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">covariate_columns_for_diagnostics</span><span class="p">()</span>
+<span class="c1"># ['x', 'y']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.formula">
+<span class="sig-name descname"><span class="pre">formula</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.formula"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.formula" title="Link to this definition">¶</a></dt>
+<dd><p>Return the formula string or formula list used for model matrices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Formula string, formula list, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unset.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">"age + gender"</span><span class="p">))</span><span class="o">.</span><span class="n">formula</span><span class="p">()</span>
+<span class="c1"># 'age + gender'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.has_batch_columns">
+<span class="sig-name descname"><span class="pre">has_batch_columns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.has_batch_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.has_batch_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Return True when batch columns are supplied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if batch columns are set, otherwise <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">batch_columns</span><span class="o">=</span><span class="s2">"region"</span><span class="p">))</span><span class="o">.</span><span class="n">has_batch_columns</span><span class="p">()</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.has_keep_columns">
+<span class="sig-name descname"><span class="pre">has_keep_columns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.has_keep_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.has_keep_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Return True when output keep columns are supplied.</p>
+<p>Keep columns control which columns appear in the final output CSV.
+After adjustment, the output DataFrame is subsetted to contain
+<strong>only</strong> these columns (see <a class="reference internal" href="#balance.cli.BalanceCLI.adapt_output" title="balance.cli.BalanceCLI.adapt_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adapt_output()</span></code></a>).</p>
+<p>Note that keep columns that are not the id, weight, a covariate,
+or an explicit outcome column will be placed into
+<code class="docutils literal notranslate"><span class="pre">ignored_columns</span></code> by <a class="reference internal" href="#balance.cli.BalanceCLI.process_batch" title="balance.cli.BalanceCLI.process_batch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">process_batch()</span></code></a>.  They are still
+carried through the <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and available in the output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if keep columns are set, otherwise <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">keep_columns</span><span class="o">=</span><span class="s2">"id,weight"</span><span class="p">))</span><span class="o">.</span><span class="n">has_keep_columns</span><span class="p">()</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.has_keep_row_column">
+<span class="sig-name descname"><span class="pre">has_keep_row_column</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.has_keep_row_column"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.has_keep_row_column" title="Link to this definition">¶</a></dt>
+<dd><p>Return True when a keep-row column is supplied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if a keep-row column is set, otherwise <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">keep_row_column</span><span class="o">=</span><span class="s2">"keep"</span><span class="p">))</span><span class="o">.</span><span class="n">has_keep_row_column</span><span class="p">()</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.has_outcome_columns">
+<span class="sig-name descname"><span class="pre">has_outcome_columns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.has_outcome_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.has_outcome_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Return True when outcome columns are explicitly supplied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if outcome columns are set, otherwise <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">outcome_columns</span><span class="o">=</span><span class="s2">"y"</span><span class="p">))</span><span class="o">.</span><span class="n">has_outcome_columns</span><span class="p">()</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.id_column">
+<span class="sig-name descname"><span class="pre">id_column</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.id_column"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.id_column" title="Link to this definition">¶</a></dt>
+<dd><p>Return the identifier column name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Name of the ID column.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">id_column</span><span class="o">=</span><span class="s2">"id"</span><span class="p">))</span><span class="o">.</span><span class="n">id_column</span><span class="p">()</span>
+<span class="c1"># 'id'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.keep_columns">
+<span class="sig-name descname"><span class="pre">keep_columns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.keep_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.keep_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Return the subset of columns to keep in outputs.</p>
+<p>These columns are used to filter the final output DataFrame.
+Keep columns that are not the id, weight, a covariate, or an
+explicit outcome column will be placed into <code class="docutils literal notranslate"><span class="pre">ignored_columns</span></code>
+during processing but are still retained by the <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and
+included in the output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of columns to keep or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unspecified.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">keep_columns</span><span class="o">=</span><span class="s2">"id,weight"</span><span class="p">))</span><span class="o">.</span><span class="n">keep_columns</span><span class="p">()</span>
+<span class="c1"># ['id', 'weight']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.keep_row_column">
+<span class="sig-name descname"><span class="pre">keep_row_column</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.keep_row_column"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.keep_row_column" title="Link to this definition">¶</a></dt>
+<dd><p>Return the keep-row indicator column name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Name of the keep-row indicator column.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">keep_row_column</span><span class="o">=</span><span class="s2">"keep"</span><span class="p">))</span><span class="o">.</span><span class="n">keep_row_column</span><span class="p">()</span>
+<span class="c1"># 'keep'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.lambda_max">
+<span class="sig-name descname"><span class="pre">lambda_max</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.lambda_max"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.lambda_max" title="Link to this definition">¶</a></dt>
+<dd><p>Return the maximum L1 penalty setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Maximum L1 penalty value or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">lambda_max</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span><span class="o">.</span><span class="n">lambda_max</span><span class="p">()</span>
+<span class="c1"># 10.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.lambda_min">
+<span class="sig-name descname"><span class="pre">lambda_min</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.lambda_min"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.lambda_min" title="Link to this definition">¶</a></dt>
+<dd><p>Return the minimum L1 penalty setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Minimum L1 penalty value or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">lambda_min</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">))</span><span class="o">.</span><span class="n">lambda_min</span><span class="p">()</span>
+<span class="c1"># 1e-05</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.load_and_check_input">
+<span class="sig-name descname"><span class="pre">load_and_check_input</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.load_and_check_input"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.load_and_check_input" title="Link to this definition">¶</a></dt>
+<dd><p>Read the input file and log basic information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>DataFrame loaded from the input file.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">".csv"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp_file</span><span class="p">:</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"y"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">]})</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">tmp_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+        <span class="n">Namespace</span><span class="p">(</span>
+            <span class="n">input_file</span><span class="o">=</span><span class="n">tmp_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">sep_input_file</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span>
+            <span class="n">keep_row_column</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">loaded</span> <span class="o">=</span> <span class="n">cli</span><span class="o">.</span><span class="n">load_and_check_input</span><span class="p">()</span>
+    <span class="n">loaded</span><span class="o">.</span><span class="n">shape</span>
+    <span class="c1"># (1, 2)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.logistic_regression_kwargs">
+<span class="sig-name descname"><span class="pre">logistic_regression_kwargs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.logistic_regression_kwargs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.logistic_regression_kwargs" title="Link to this definition">¶</a></dt>
+<dd><p>Parse JSON keyword arguments for the IPW logistic regression model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Parsed keyword arguments dictionary or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span><span class="n">ipw_logistic_regression_kwargs</span><span class="o">=</span><span class="s1">'{"max_iter": 100}'</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">cli</span><span class="o">.</span><span class="n">logistic_regression_kwargs</span><span class="p">()</span>
+<span class="c1"># {'max_iter': 100}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.logistic_regression_model">
+<span class="sig-name descname"><span class="pre">logistic_regression_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ClassifierMixin</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.logistic_regression_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.logistic_regression_model" title="Link to this definition">¶</a></dt>
+<dd><p>Build a LogisticRegression model when IPW kwargs are supplied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Configured LogisticRegression instance or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span><span class="n">ipw_logistic_regression_kwargs</span><span class="o">=</span><span class="s1">'{"max_iter": 100}'</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">cli</span><span class="o">.</span><span class="n">logistic_regression_model</span><span class="p">()</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="c1"># 'LogisticRegression'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.main">
+<span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.main" title="Link to this definition">¶</a></dt>
+<dd><p>Run the CLI workflow from input loading to output writing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"ipw"</span><span class="p">))</span>
+<span class="nb">callable</span><span class="p">(</span><span class="n">cli</span><span class="o">.</span><span class="n">main</span><span class="p">)</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.max_de">
+<span class="sig-name descname"><span class="pre">max_de</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.max_de"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.max_de" title="Link to this definition">¶</a></dt>
+<dd><p>Return the max design effect setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Maximum design effect or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unset.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">max_de</span><span class="o">=</span><span class="mf">1.5</span><span class="p">))</span><span class="o">.</span><span class="n">max_de</span><span class="p">()</span>
+<span class="c1"># 1.5</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.method">
+<span class="sig-name descname"><span class="pre">method</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.method"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.method" title="Link to this definition">¶</a></dt>
+<dd><p>Return the adjustment method name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The adjustment method string (for example, <code class="docutils literal notranslate"><span class="pre">&quot;ipw&quot;</span></code>).</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"ipw"</span><span class="p">))</span><span class="o">.</span><span class="n">method</span><span class="p">()</span>
+<span class="c1"># 'ipw'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.na_values">
+<span class="sig-name descname"><span class="pre">na_values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.na_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.na_values" title="Link to this definition">¶</a></dt>
+<dd><p>Return the strings that <code class="docutils literal notranslate"><span class="pre">--na_values</span></code> reads as missing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Missing-value strings from <code class="docutils literal notranslate"><span class="pre">--na_values</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to keep
+pandas’ default missing-value strings.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">na_values</span><span class="o">=</span><span class="s2">"NULL, null"</span><span class="p">))</span><span class="o">.</span><span class="n">na_values</span><span class="p">()</span>
+<span class="c1"># ['NULL', 'null']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.na_values_columns">
+<span class="sig-name descname"><span class="pre">na_values_columns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.na_values_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.na_values_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Return the columns that use <code class="docutils literal notranslate"><span class="pre">--na_values</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Column names from <code class="docutils literal notranslate"><span class="pre">--na_values_columns</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when
+<code class="docutils literal notranslate"><span class="pre">--na_values</span></code> applies to every column. An empty list (from a
+subclass) applies it to no column.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">na_values_columns</span><span class="o">=</span><span class="s2">"country"</span><span class="p">))</span><span class="o">.</span><span class="n">na_values_columns</span><span class="p">()</span>
+<span class="c1"># ['country']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.num_lambdas">
+<span class="sig-name descname"><span class="pre">num_lambdas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.num_lambdas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.num_lambdas" title="Link to this definition">¶</a></dt>
+<dd><p>Return the number of lambda values to search over.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Number of lambdas as an integer or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">num_lambdas</span><span class="o">=</span><span class="mi">250</span><span class="p">))</span><span class="o">.</span><span class="n">num_lambdas</span><span class="p">()</span>
+<span class="c1"># 250</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.one_hot_encoding">
+<span class="sig-name descname"><span class="pre">one_hot_encoding</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.one_hot_encoding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.one_hot_encoding" title="Link to this definition">¶</a></dt>
+<dd><p>Return the parsed one-hot encoding flag.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code>/<code class="docutils literal notranslate"><span class="pre">False</span></code> for one-hot encoding, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unset.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">one_hot_encoding</span><span class="o">=</span><span class="s2">"False"</span><span class="p">))</span><span class="o">.</span><span class="n">one_hot_encoding</span><span class="p">()</span>
+<span class="c1"># False</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.outcome_columns">
+<span class="sig-name descname"><span class="pre">outcome_columns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.outcome_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.outcome_columns" title="Link to this definition">¶</a></dt>
+<dd><p>Return the list of outcome columns if provided.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of outcome columns or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unset.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">outcome_columns</span><span class="o">=</span><span class="s2">"y,z"</span><span class="p">))</span><span class="o">.</span><span class="n">outcome_columns</span><span class="p">()</span>
+<span class="c1"># ['y', 'z']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.penalty_factor">
+<span class="sig-name descname"><span class="pre">penalty_factor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.penalty_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.penalty_factor" title="Link to this definition">¶</a></dt>
+<dd><p>Return the parsed IPW penalty-factor list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Penalty factors as floats, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.process_batch">
+<span class="sig-name descname"><span class="pre">process_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batch_df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transformations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">~typing.Any]</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formula</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">penalty_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">one_hot_encoding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_de</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_lambdas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">250</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_trimming_mean_ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="balance.sample_class.html#balance.sample_class.Sample" title="balance.sample_class.Sample"><span class="pre">Sample</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'balance.sample_class.Sample'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_package_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'balance'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">DataFrame</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.process_batch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.process_batch" title="Link to this definition">¶</a></dt>
+<dd><p>Run adjustment for a batch of data and return outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>batch_df</strong> – Input data for the current batch.</p></li>
+<li><p><strong>transformations</strong> – Transformations argument for Sample.adjust.</p></li>
+<li><p><strong>formula</strong> – Optional formula for model matrices.</p></li>
+<li><p><strong>penalty_factor</strong> – Optional penalty factor passed to adjust.</p></li>
+<li><p><strong>one_hot_encoding</strong> – Whether to one-hot encode categorical features.</p></li>
+<li><p><strong>max_de</strong> – Maximum design effect constraint.</p></li>
+<li><p><strong>lambda_min</strong> – Minimum penalty value for IPW.</p></li>
+<li><p><strong>lambda_max</strong> – Maximum penalty value for IPW.</p></li>
+<li><p><strong>num_lambdas</strong> – Number of penalty values to search.</p></li>
+<li><p><strong>weight_trimming_mean_ratio</strong> – Mean ratio for trimming weights.</p></li>
+<li><p><strong>sample_cls</strong> – Sample implementation used to build sample/target.</p></li>
+<li><p><strong>sample_package_name</strong> – Name used in logging.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict with adjusted data and diagnostics frames.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"ipw"</span><span class="p">,</span>
+        <span class="n">sample_column</span><span class="o">=</span><span class="s2">"is_respondent"</span><span class="p">,</span>
+        <span class="n">id_column</span><span class="o">=</span><span class="s2">"id"</span><span class="p">,</span>
+        <span class="n">weight_column</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span>
+        <span class="n">covariate_columns</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span>
+        <span class="n">covariate_columns_for_diagnostics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">rows_to_keep_for_diagnostics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">weights_impact_on_outcome_method</span><span class="o">=</span><span class="s2">"t_test"</span><span class="p">,</span>
+        <span class="n">batch_columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">keep_columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">keep_row_column</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">outcome_columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_de</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+        <span class="n">lambda_min</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span>
+        <span class="n">lambda_max</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
+        <span class="n">num_lambdas</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span>
+        <span class="n">transformations</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span>
+        <span class="n">formula</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">one_hot_encoding</span><span class="o">=</span><span class="s2">"True"</span><span class="p">,</span>
+        <span class="n">standardize_types</span><span class="o">=</span><span class="s2">"True"</span><span class="p">,</span>
+        <span class="n">weight_trimming_mean_ratio</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
+        <span class="n">ipw_logistic_regression_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">succeed_on_weighting_failure</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">return_df_with_original_dtypes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"is_respondent"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+        <span class="s2">"weight"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+        <span class="s2">"x"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">cli</span><span class="o">.</span><span class="n">process_batch</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"adjusted"</span><span class="p">,</span> <span class="s2">"diagnostics"</span><span class="p">}</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.read_input_file">
+<span class="sig-name descname"><span class="pre">read_input_file</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.read_input_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.read_input_file" title="Link to this definition">¶</a></dt>
+<dd><p>Read the input CSV file into a DataFrame.</p>
+<p>By default, pandas’ missing-value strings (such as <code class="docutils literal notranslate"><span class="pre">NA</span></code>, <code class="docutils literal notranslate"><span class="pre">NULL</span></code>
+and <code class="docutils literal notranslate"><span class="pre">N/A</span></code>) are read as missing. With <code class="docutils literal notranslate"><span class="pre">--na_values</span></code>, the columns
+in <code class="docutils literal notranslate"><span class="pre">--na_values_columns</span></code> (or every column) read only those strings
+and empty fields as missing; other columns keep pandas’ defaults.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>DataFrame parsed from <code class="docutils literal notranslate"><span class="pre">--input_file</span></code> with <code class="docutils literal notranslate"><span class="pre">--sep_input_file</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">--na_values_columns</span></code> is set without
+    <code class="docutils literal notranslate"><span class="pre">--na_values</span></code>, or names columns that are not in the file.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">".csv"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp_file</span><span class="p">:</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"country"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"NA"</span><span class="p">],</span> <span class="s2">"x"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]})</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">tmp_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+        <span class="n">Namespace</span><span class="p">(</span>
+            <span class="n">input_file</span><span class="o">=</span><span class="n">tmp_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">sep_input_file</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span>
+            <span class="n">na_values</span><span class="o">=</span><span class="s2">"NULL"</span><span class="p">,</span>
+            <span class="n">na_values_columns</span><span class="o">=</span><span class="s2">"country"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">cli</span><span class="o">.</span><span class="n">read_input_file</span><span class="p">()[</span><span class="s2">"country"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="c1"># ['NA']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.rows_to_keep_for_diagnostics">
+<span class="sig-name descname"><span class="pre">rows_to_keep_for_diagnostics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.rows_to_keep_for_diagnostics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.rows_to_keep_for_diagnostics" title="Link to this definition">¶</a></dt>
+<dd><p>Return the diagnostics row-filter expression.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The pandas expression string used to filter rows.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span><span class="n">rows_to_keep_for_diagnostics</span><span class="o">=</span><span class="s2">"age &gt;= 18"</span><span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">rows_to_keep_for_diagnostics</span><span class="p">()</span>
+<span class="c1"># 'age &gt;= 18'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.sample_column">
+<span class="sig-name descname"><span class="pre">sample_column</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.sample_column"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.sample_column" title="Link to this definition">¶</a></dt>
+<dd><p>Return the column indicating sample membership.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Name of the sample indicator column.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">sample_column</span><span class="o">=</span><span class="s2">"is_respondent"</span><span class="p">))</span><span class="o">.</span><span class="n">sample_column</span><span class="p">()</span>
+<span class="c1"># 'is_respondent'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.split_sample">
+<span class="sig-name descname"><span class="pre">split_sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">DataFrame</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">DataFrame</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.split_sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.split_sample" title="Link to this definition">¶</a></dt>
+<dd><p>Split the input frame into sample and target partitions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> – Input DataFrame containing sample and target rows.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple of (sample_df, target_df).</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">sample_column</span><span class="o">=</span><span class="s2">"is_respondent"</span><span class="p">))</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"is_respondent"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"x"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]})</span>
+<span class="n">sample_df</span><span class="p">,</span> <span class="n">target_df</span> <span class="o">=</span> <span class="n">cli</span><span class="o">.</span><span class="n">split_sample</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">sample_df</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_df</span><span class="p">)</span>
+<span class="c1"># (1, 1)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.standardize_types">
+<span class="sig-name descname"><span class="pre">standardize_types</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.standardize_types"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.standardize_types" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether to standardize input types in Sample.from_frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if standardization is enabled, otherwise <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">standardize_types</span><span class="o">=</span><span class="s2">"True"</span><span class="p">))</span><span class="o">.</span><span class="n">standardize_types</span><span class="p">()</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.transformations">
+<span class="sig-name descname"><span class="pre">transformations</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.transformations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.transformations" title="Link to this definition">¶</a></dt>
+<dd><p>Return the transformations config for adjustment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transformations setting or <code class="docutils literal notranslate"><span class="pre">None</span></code> if disabled.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">transformations</span><span class="o">=</span><span class="s2">"default"</span><span class="p">))</span><span class="o">.</span><span class="n">transformations</span><span class="p">()</span>
+<span class="c1"># 'default'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.update_attributes_for_main_used_by_adjust">
+<span class="sig-name descname"><span class="pre">update_attributes_for_main_used_by_adjust</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.update_attributes_for_main_used_by_adjust"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.update_attributes_for_main_used_by_adjust" title="Link to this definition">¶</a></dt>
+<dd><p>Prepare cached attributes for main to use in adjustment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"ipw"</span><span class="p">,</span>
+        <span class="n">transformations</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span>
+        <span class="n">formula</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">lambda_min</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span>
+        <span class="n">lambda_max</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
+        <span class="n">num_lambdas</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span>
+        <span class="n">one_hot_encoding</span><span class="o">=</span><span class="s2">"True"</span><span class="p">,</span>
+        <span class="n">max_de</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+        <span class="n">weight_trimming_mean_ratio</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="n">cli</span><span class="o">.</span><span class="n">update_attributes_for_main_used_by_adjust</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.weight_column">
+<span class="sig-name descname"><span class="pre">weight_column</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.weight_column"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.weight_column" title="Link to this definition">¶</a></dt>
+<dd><p>Return the weight column name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Name of the weight column.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">weight_column</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">))</span><span class="o">.</span><span class="n">weight_column</span><span class="p">()</span>
+<span class="c1"># 'weight'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.weight_trimming_mean_ratio">
+<span class="sig-name descname"><span class="pre">weight_trimming_mean_ratio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.weight_trimming_mean_ratio"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.weight_trimming_mean_ratio" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mean ratio used for trimming weights.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Weight trimming ratio or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unset.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span><span class="n">Namespace</span><span class="p">(</span><span class="n">weight_trimming_mean_ratio</span><span class="o">=</span><span class="mf">20.0</span><span class="p">))</span><span class="o">.</span><span class="n">weight_trimming_mean_ratio</span><span class="p">()</span>
+<span class="c1"># 20.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.weights_impact_on_outcome_method">
+<span class="sig-name descname"><span class="pre">weights_impact_on_outcome_method</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.weights_impact_on_outcome_method"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.weights_impact_on_outcome_method" title="Link to this definition">¶</a></dt>
+<dd><p>Return the outcome weight impact method for diagnostics.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The method name or <code class="docutils literal notranslate"><span class="pre">None</span></code> if disabled.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span><span class="n">weights_impact_on_outcome_method</span><span class="o">=</span><span class="s2">"t_test"</span><span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">weights_impact_on_outcome_method</span><span class="p">()</span>
+<span class="c1"># 't_test'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="balance.cli.BalanceCLI.write_outputs">
+<span class="sig-name descname"><span class="pre">write_outputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnostics_df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#BalanceCLI.write_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.BalanceCLI.write_outputs" title="Link to this definition">¶</a></dt>
+<dd><p>Write adjusted output and diagnostics CSV files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>output_df</strong> – Adjusted output DataFrame to write.</p></li>
+<li><p><strong>diagnostics_df</strong> – Diagnostics DataFrame to write.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If both outputs share a destination.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Namespace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="n">output_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]})</span>
+<span class="n">diagnostics_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"metric"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"size"</span><span class="p">],</span> <span class="s2">"var"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"sample"</span><span class="p">],</span> <span class="s2">"val"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">]})</span>
+<span class="n">cli</span> <span class="o">=</span> <span class="n">BalanceCLI</span><span class="p">(</span>
+    <span class="n">Namespace</span><span class="p">(</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"tmp_cli_out.csv"</span><span class="p">),</span>
+        <span class="n">diagnostics_output_file</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"tmp_cli_diag.csv"</span><span class="p">),</span>
+        <span class="n">no_output_header</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">sep_output_file</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span>
+        <span class="n">sep_diagnostics_output_file</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="n">cli</span><span class="o">.</span><span class="n">write_outputs</span><span class="p">(</span><span class="n">output_df</span><span class="p">,</span> <span class="n">diagnostics_df</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.cli.add_arguments_to_parser">
+<span class="sig-prename descclassname"><span class="pre">balance.cli.</span></span><span class="sig-name descname"><span class="pre">add_arguments_to_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArgumentParser</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ArgumentParser</span></span></span><a class="reference internal" href="_modules/balance/cli.html#add_arguments_to_parser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.add_arguments_to_parser" title="Link to this definition">¶</a></dt>
+<dd><p>Register CLI arguments on an argparse parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parser</strong> – Parser to add arguments to.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The parser instance with CLI arguments registered.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span>
+<span class="n">parser</span> <span class="o">=</span> <span class="n">add_arguments_to_parser</span><span class="p">(</span><span class="n">ArgumentParser</span><span class="p">())</span>
+<span class="nb">isinstance</span><span class="p">(</span><span class="n">parser</span><span class="p">,</span> <span class="n">ArgumentParser</span><span class="p">)</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.cli.main">
+<span class="sig-prename descclassname"><span class="pre">balance.cli.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/balance/cli.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.main" title="Link to this definition">¶</a></dt>
+<dd><p>Entry point for the balance CLI.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">callable</span><span class="p">(</span><span class="n">main</span><span class="p">)</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="balance.cli.make_parser">
+<span class="sig-prename descclassname"><span class="pre">balance.cli.</span></span><span class="sig-name descname"><span class="pre">make_parser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ArgumentParser</span></span></span><a class="reference internal" href="_modules/balance/cli.html#make_parser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#balance.cli.make_parser" title="Link to this definition">¶</a></dt>
+<dd><p>Create and return the CLI argument parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A configured <code class="docutils literal notranslate"><span class="pre">ArgumentParser</span></code> for the balance CLI.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span> <span class="o">=</span> <span class="n">make_parser</span><span class="p">()</span>
+<span class="nb">isinstance</span><span class="p">(</span><span class="n">parser</span><span class="p">,</span> <span class="n">ArgumentParser</span><span class="p">)</span>
+<span class="c1"># True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">balance.cli</a><ul>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI"><code class="docutils literal notranslate"><span class="pre">BalanceCLI</span></code></a><ul>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.adapt_output"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.adapt_output()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.batch_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.batch_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.check_input_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.check_input_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.covariate_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.covariate_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.covariate_columns_for_diagnostics"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.covariate_columns_for_diagnostics()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.formula"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.formula()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.has_batch_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.has_batch_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.has_keep_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.has_keep_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.has_keep_row_column"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.has_keep_row_column()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.has_outcome_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.has_outcome_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.id_column"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.id_column()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.keep_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.keep_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.keep_row_column"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.keep_row_column()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.lambda_max"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.lambda_max()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.lambda_min"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.lambda_min()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.load_and_check_input"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.load_and_check_input()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.logistic_regression_kwargs"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.logistic_regression_kwargs()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.logistic_regression_model"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.logistic_regression_model()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.main"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.main()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.max_de"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.max_de()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.method"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.method()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.na_values"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.na_values()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.na_values_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.na_values_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.num_lambdas"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.num_lambdas()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.one_hot_encoding"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.one_hot_encoding()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.outcome_columns"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.outcome_columns()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.penalty_factor"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.penalty_factor()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.process_batch"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.process_batch()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.read_input_file"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.read_input_file()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.rows_to_keep_for_diagnostics"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.rows_to_keep_for_diagnostics()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.sample_column"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.sample_column()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.split_sample"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.split_sample()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.standardize_types"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.standardize_types()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.transformations"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.transformations()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.update_attributes_for_main_used_by_adjust"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.update_attributes_for_main_used_by_adjust()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.weight_column"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.weight_column()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.weight_trimming_mean_ratio"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.weight_trimming_mean_ratio()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.weights_impact_on_outcome_method"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.weights_impact_on_outcome_method()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.BalanceCLI.write_outputs"><code class="docutils literal notranslate"><span class="pre">BalanceCLI.write_outputs()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#balance.cli.add_arguments_to_parser"><code class="docutils literal notranslate"><span class="pre">add_arguments_to_parser()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+<li><a class="reference internal" href="#balance.cli.make_parser"><code class="docutils literal notranslate"><span class="pre">make_parser()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="balance.balancedf_class.html"
+                          title="previous chapter">balance.balancedf_class</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="balance.sample_class.html"
+                          title="next chapter">balance.sample_class</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/balance.cli.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="balance.sample_class.html" title="balance.sample_class"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="balance.balancedf_class.html" title="balance.balancedf_class"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">balance  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="balance.html" >balance</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">balance.cli</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    </div>
+  </body>
+</html>
